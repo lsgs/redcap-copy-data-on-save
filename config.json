@@ -9,7 +9,7 @@
             "institution": "Murdoch Children's Research Institute"
         }
     ],
-    "framework-version": 16,
+    "framework-version": 17,
     "auth-ajax-actions": [ "import-copy-instructions" ],
     "system-settings": [ ],
     "project-settings": [

@@ -1094,6 +1094,7 @@ class CopyDataOnSave extends AbstractExternalModule {
         fputcsv($fp, $titles, $delimiter, '"', '');
 
         foreach ($instructions as $instruction) {
+            if (!isset($instruction['dest-project'])) continue; // ignore any rows with e.g. only dag-map
             $instructionRow = array_fill(0, 12, null);
             foreach ($instruction as $key => $value) {
                 switch ($key) {
@@ -1389,6 +1390,20 @@ class CopyDataOnSave extends AbstractExternalModule {
                 array_walk_recursive($value, function(&$v) { if (is_string($v)) $v = trim($v); });
                 if ($value !== $original) $this->setProjectSetting($key, $value, $project_id);
             }
+        }
+
+        $dag_option = $this->getProjectSetting('dag-option', $project_id);
+        $dag_map = $this->getProjectSetting('dag-map', $project_id);
+        $dag_source = $this->getProjectSetting('source-dag', $project_id);
+        $dag_dest = $this->getProjectSetting('dest-dag', $project_id);
+        $n_instructions = count($dag_option);
+        if (count($dag_map)<>$n_instructions || count($dag_source)<>$n_instructions || count($dag_dest)<>$n_instructions) {
+            // fix issue with these obsolete settings when removing instructions https://redcap.vumc.org/community/post.php?id=279157
+            $dag_map = array_fill(0, $n_instructions, array('true'));
+            $dag_source = $dag_dest = array_fill(0, $n_instructions, array(null));
+            $this->setProjectSetting('dag-map', $dag_map, $project_id);
+            $this->setProjectSetting('source-dag', $dag_source, $project_id);
+            $this->setProjectSetting('dest-dag', $dag_dest, $project_id);
         }
 
         $msm = new ModuleSettingsManager($this);
