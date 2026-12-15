@@ -1393,9 +1393,9 @@ class CopyDataOnSave extends AbstractExternalModule {
         }
 
         $dag_option = $this->getProjectSetting('dag-option', $project_id);
-        $dag_map = $this->getProjectSetting('dag-map', $project_id);
-        $dag_source = $this->getProjectSetting('source-dag', $project_id);
-        $dag_dest = $this->getProjectSetting('dest-dag', $project_id);
+        $dag_map = $this->getProjectSetting('dag-map', $project_id) ?? [];
+        $dag_source = $this->getProjectSetting('source-dag', $project_id) ?? [];
+        $dag_dest = $this->getProjectSetting('dest-dag', $project_id) ?? [];
         $n_instructions = count($dag_option);
         if (count($dag_map)<>$n_instructions || count($dag_source)<>$n_instructions || count($dag_dest)<>$n_instructions) {
             // fix issue with these obsolete settings when removing instructions https://redcap.vumc.org/community/post.php?id=279157
